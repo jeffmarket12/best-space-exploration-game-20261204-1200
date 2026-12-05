@@ -14,6 +14,20 @@ let world = new World(seed, shotMode);
 const input = setupInput({
   onRestart: () => {
     world = new World(seed, null);
+  },
+  onEnter: () => {
+    if (world.shotMode === 'start') {
+      world.shotMode = null;
+    }
+  },
+  onToggleUpgrades: () => {
+    const nearHome = (world.ship.x - 640)**2 + (world.ship.y - 360)**2 < 100*100;
+    if (nearHome) world.showUpgrades = !world.showUpgrades;
+  },
+  onUpgrade: (type) => {
+    if (world.showUpgrades) {
+      world.tryUpgrade(type);
+    }
   }
 });
 
